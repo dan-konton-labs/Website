@@ -7,28 +7,149 @@ html {
 }
 
 body {
-  background-color: #0B0F17;
-  color: #F3EFE4;
+  background-color: #0b0f17;
+  color: #f3efe4;
+  overflow-x: hidden;
+}
+
+/* Subtle selection styling in brand gold/teal */
+::selection {
+  background-color: rgba(191, 164, 111, 0.28);
+  color: #f3efe4;
 }
 
 /* Visible keyboard focus everywhere, matches brand gold */
 :focus-visible {
-  outline: 2px solid #EDD493;
+  outline: 2px solid #edd493;
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
-/* Respect reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+/* Gold text shimmer accent */
+.text-gold-sheen {
+  background: linear-gradient(
+    110deg,
+    #bfa46f 0%,
+    #edd493 38%,
+    #fff4d2 50%,
+    #edd493 62%,
+    #bfa46f 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-sheen 9s ease-in-out infinite;
+}
+
+@keyframes gold-sheen {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
   }
 }
+
+/* Primary gold button subtle specular sheen */
+.btn-gold-craft {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #c9ad76 0%, #bfa46f 52%, #a88d57 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 218, 0.42),
+    0 6px 20px -8px rgba(191, 164, 111, 0.45);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+.btn-gold-craft::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 250, 232, 0.42) 50%,
+    transparent 100%
+  );
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-gold-craft:hover {
+  filter: brightness(1.09);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 218, 0.6),
+    0 12px 28px -8px rgba(237, 212, 147, 0.48);
+}
+
+.btn-gold-craft:hover::after {
+  transform: translateX(130%) skewX(-18deg);
+}
+
+.btn-gold-craft:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+/* Custom brushed gold range slider for the Chaos-to-Form instrument */
+.konton-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(71, 138, 158, 0.65) 0%,
+    rgba(191, 164, 111, 0.85) 55%,
+    rgba(237, 212, 147, 0.95) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.konton-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #fff5d6 0%, #edd493 45%, #8f7443 100%);
+  border: 2px solid #0b0f17;
+  box-shadow:
+    0 0 0 1px rgba(237, 212, 147, 0.65),
+    0 0 14px rgba(237, 212, 147, 0.45);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.konton-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+  box-shadow:
+    0 0 0 2px rgba(237, 212, 147, 0.85),
+    0 0 18px rgba(79, 184, 177, 0.5);
+}
+
+.konton-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #fff5d6 0%, #edd493 45%, #8f7443 100%);
+  border: 2px solid #0b0f17;
+  box-shadow:
+    0 0 0 1px rgba(237, 212, 147, 0.65),
+    0 0 14px rgba(237, 212, 147, 0.45);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* ============================================================================
+   Living Motif Field (Hero + Subtle Ambient Echo)
+   ============================================================================ */
 
 .motif-field {
   --motif-x: 0;
@@ -37,51 +158,74 @@ body {
   --cursor-y: 44%;
   isolation: isolate;
   background:
-    radial-gradient(circle at 50% 44%, rgba(11, 15, 23, 0) 0 24%, rgba(11, 15, 23, 0.22) 56%, #0b0f17 100%),
-    linear-gradient(180deg, rgba(11, 15, 23, 0.1), rgba(11, 15, 23, 0.64));
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(11, 15, 23, 0) 0 22%,
+      rgba(11, 15, 23, 0.28) 58%,
+      #0b0f17 100%
+    ),
+    linear-gradient(180deg, rgba(11, 15, 23, 0.08), rgba(11, 15, 23, 0.72));
 }
 
 .motif-field::after {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    circle 170px at var(--cursor-x) var(--cursor-y),
-    rgba(79, 184, 177, 0.11),
-    rgba(201, 163, 90, 0.045) 42%,
-    transparent 72%
+    circle 210px at var(--cursor-x) var(--cursor-y),
+    rgba(79, 184, 177, 0.12),
+    rgba(237, 212, 147, 0.055) 44%,
+    transparent 74%
   );
   content: "";
   mix-blend-mode: screen;
+  pointer-events: none;
 }
 
 .motif-aurora {
   position: absolute;
-  inset: 8% 16%;
+  inset: 6% 14%;
   border-radius: 50%;
   background: conic-gradient(
     from 18deg,
-    rgba(43, 104, 122, 0.8),
+    rgba(43, 104, 122, 0.85),
     rgba(11, 15, 23, 0) 22%,
-    rgba(191, 164, 111, 0.58) 43%,
+    rgba(191, 164, 111, 0.62) 43%,
     rgba(11, 15, 23, 0) 67%,
-    rgba(71, 138, 158, 0.72)
+    rgba(71, 138, 158, 0.78)
   );
-  filter: blur(90px);
+  filter: blur(96px);
   opacity: 0.28;
-  transform: translate3d(calc(var(--motif-x) * 12px), calc(var(--motif-y) * 12px), 0) rotate(0deg);
-  animation: motif-breathe 12s ease-in-out infinite alternate;
+  transform: translate3d(
+      calc(var(--motif-x) * 14px),
+      calc(var(--motif-y) * 14px),
+      0
+    )
+    rotate(0deg);
+  animation: motif-breathe 13s ease-in-out infinite alternate;
   will-change: transform;
 }
 
 .motif-dot-grid {
   position: absolute;
   inset: -4%;
-  background-image: radial-gradient(circle, rgba(237, 212, 147, 0.22) 0 1px, transparent 1.35px);
-  background-size: 30px 30px;
-  -webkit-mask-image: radial-gradient(ellipse at center, black 0 32%, transparent 74%);
-  mask-image: radial-gradient(ellipse at center, black 0 32%, transparent 74%);
-  opacity: 0.22;
-  transform: translate3d(calc(var(--motif-x) * -9px), calc(var(--motif-y) * -9px), 0);
+  background-image: radial-gradient(
+    circle,
+    rgba(237, 212, 147, 0.22) 0 1px,
+    transparent 1.35px
+  );
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 0 30%,
+    transparent 74%
+  );
+  mask-image: radial-gradient(ellipse at center, black 0 30%, transparent 74%);
+  opacity: 0.2;
+  transform: translate3d(
+    calc(var(--motif-x) * -10px),
+    calc(var(--motif-y) * -10px),
+    0
+  );
   will-change: transform;
 }
 
@@ -100,31 +244,45 @@ body {
 }
 
 .motif-layer-far {
-  opacity: 0.34;
-  transform: translate3d(calc(var(--motif-x) * -12px), calc(var(--motif-y) * -12px), 0);
+  opacity: 0.42;
+  transform: translate3d(
+    calc(var(--motif-x) * -12px),
+    calc(var(--motif-y) * -12px),
+    0
+  );
 }
 
 .motif-layer-mid {
-  opacity: 0.5;
-  transform: translate3d(calc(var(--motif-x) * 20px), calc(var(--motif-y) * 20px), 0);
+  opacity: 0.58;
+  transform: translate3d(
+    calc(var(--motif-x) * 22px),
+    calc(var(--motif-y) * 22px),
+    0
+  );
 }
 
 .motif-layer-near {
-  opacity: 0.6;
-  transform: translate3d(calc(var(--motif-x) * -32px), calc(var(--motif-y) * -32px), 0);
+  opacity: 0.72;
+  transform: translate3d(
+    calc(var(--motif-x) * -34px),
+    calc(var(--motif-y) * -34px),
+    0
+  );
 }
 
 .motif-orbit,
 .motif-stroke,
 .motif-circuit,
-.motif-comet {
+.motif-comet,
+.motif-kumo,
+.motif-ridge {
   fill: none;
   stroke: url(#motif-line);
   vector-effect: non-scaling-stroke;
 }
 
 .motif-orbit {
-  stroke-width: 1.2;
+  stroke-width: 1.15;
 }
 
 .motif-orbit-faint {
@@ -132,7 +290,7 @@ body {
 }
 
 .motif-orbit-dashed {
-  stroke-width: 2;
+  stroke-width: 1.8;
   stroke-dasharray: 72 28 10 18;
   animation: motif-dash 34s linear infinite;
 }
@@ -143,50 +301,86 @@ body {
 }
 
 .motif-stroke-wide {
-  stroke-width: 5;
-  opacity: 0.42;
+  stroke-width: 5.5;
+  opacity: 0.36;
+}
+
+.motif-kumo {
+  stroke: url(#motif-gold-fade);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.62;
+  animation: kumo-drift 18s ease-in-out infinite alternate;
+}
+
+.motif-kumo-slow {
+  animation-duration: 24s;
+  animation-direction: alternate-reverse;
+}
+
+.motif-ridge {
+  stroke: url(#motif-gold-fade);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.45;
 }
 
 .motif-circuit {
-  stroke-width: 1.3;
+  stroke-width: 1.25;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.motif-circuit-pulse {
+  fill: none;
+  stroke: url(#motif-pulse-grad);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 46 320;
+  vector-effect: non-scaling-stroke;
+  animation: circuit-signal 9.5s linear infinite;
+}
+
+.motif-circuit-pulse-delay {
+  animation-delay: -4.2s;
+  animation-duration: 11.5s;
 }
 
 .motif-circuit-node {
   fill: #0b0f17;
   stroke: #4fb8b1;
-  stroke-width: 2;
+  stroke-width: 1.85;
 }
 
 .motif-node-warm {
-  stroke: #f0d28a;
+  stroke: #edd493;
 }
 
-.motif-glyph {
-  fill: rgba(11, 15, 23, 0.62);
-  stroke: #f0d28a;
-  stroke-width: 1.5;
+.motif-spark {
+  fill: #edd493;
+  opacity: 0.78;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark-twinkle 5.5s ease-in-out infinite;
 }
 
-.motif-glyph circle {
-  fill: #2b687a;
-  stroke: #4fb8b1;
-}
-
-.motif-glyph-small {
-  opacity: 0.64;
+.motif-spark-teal {
+  fill: #4fb8b1;
+  animation-delay: -2.4s;
+  animation-duration: 6.8s;
 }
 
 .motif-comet {
-  stroke-width: 2;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-dasharray: 1 12;
   animation: motif-dash 24s linear infinite reverse;
 }
 
 .motif-comet-short {
-  opacity: 0.7;
+  opacity: 0.65;
 }
 
 .motif-glow-node {
@@ -194,28 +388,45 @@ body {
 }
 
 .motif-glow-node-small {
-  opacity: 0.75;
+  opacity: 0.72;
 }
 
 .motif-ripple {
   position: absolute;
   left: 50%;
-  top: 44%;
-  width: min(42vw, 560px);
+  top: 42%;
+  width: min(44vw, 580px);
   aspect-ratio: 1;
-  border: 1px solid rgba(79, 184, 177, 0.2);
+  border: 1px solid rgba(79, 184, 177, 0.22);
   border-radius: 50%;
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.42);
-  animation: motif-ripple 4.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: motif-ripple 5.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .motif-ripple-two {
-  animation-delay: 0.8s;
+  border-color: rgba(237, 212, 147, 0.18);
+  animation-delay: 0.9s;
 }
 
 .motif-ripple-three {
-  animation-delay: 1.6s;
+  animation-delay: 1.8s;
+}
+
+/* Emblem click resonance pulse */
+.emblem-pulse-ring {
+  animation: emblem-pulse 1.35s cubic-bezier(0.18, 0.72, 0.22, 1) forwards;
+}
+
+@keyframes emblem-pulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.76);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.62);
+  }
 }
 
 @keyframes motif-ripple {
@@ -229,16 +440,26 @@ body {
   70%,
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.38);
+    transform: translate(-50%, -50%) scale(1.42);
   }
 }
 
 @keyframes motif-breathe {
   from {
-    transform: translate3d(calc(var(--motif-x) * 12px), calc(var(--motif-y) * 12px), 0) rotate(-7deg) scale(0.94);
+    transform: translate3d(
+        calc(var(--motif-x) * 14px),
+        calc(var(--motif-y) * 14px),
+        0
+      )
+      rotate(-7deg) scale(0.94);
   }
   to {
-    transform: translate3d(calc(var(--motif-x) * 12px), calc(var(--motif-y) * 12px), 0) rotate(9deg) scale(1.06);
+    transform: translate3d(
+        calc(var(--motif-x) * 14px),
+        calc(var(--motif-y) * 14px),
+        0
+      )
+      rotate(9deg) scale(1.06);
   }
 }
 
@@ -246,6 +467,90 @@ body {
   to {
     stroke-dashoffset: -220;
   }
+}
+
+@keyframes circuit-signal {
+  0% {
+    stroke-dashoffset: 366;
+    opacity: 0.15;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: -366;
+    opacity: 0.1;
+  }
+}
+
+@keyframes kumo-drift {
+  0% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  100% {
+    transform: translate3d(16px, -6px, 0);
+  }
+}
+
+@keyframes spark-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.84) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12) rotate(12deg);
+  }
+}
+
+/* Spotlight surface border/glow */
+.spotlight-surface {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+  position: relative;
+}
+
+.spotlight-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    320px circle at var(--spot-x) var(--spot-y),
+    rgba(237, 212, 147, 0.42),
+    rgba(79, 184, 177, 0.24) 42%,
+    transparent 74%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--spot-opacity);
+  transition: opacity 260ms ease;
+  pointer-events: none;
+}
+
+.spotlight-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--spot-x) var(--spot-y),
+    rgba(237, 212, 147, 0.065),
+    rgba(43, 104, 122, 0.05) 45%,
+    transparent 72%
+  );
+  opacity: var(--spot-opacity);
+  transition: opacity 260ms ease;
+  pointer-events: none;
 }
 
 @media (max-width: 640px) {
@@ -260,7 +565,7 @@ body {
   }
 
   .motif-layer-near {
-    opacity: 0.38;
+    opacity: 0.46;
   }
 
   .motif-ripple {
@@ -268,12 +573,30 @@ body {
   }
 }
 
+/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
   .motif-aurora,
   .motif-ripple,
   .motif-orbit-dashed,
-  .motif-comet {
-    animation: none;
+  .motif-comet,
+  .motif-circuit-pulse,
+  .motif-kumo,
+  .motif-spark,
+  .text-gold-sheen {
+    animation: none !important;
+  }
+
+  .text-gold-sheen {
+    background-position: 50% 50%;
   }
 
   .motif-ripple-one {
