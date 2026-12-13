@@ -119,8 +119,8 @@ export default function Home() {
               </h2>
 
               <p className="mx-auto mt-4 max-w-md font-body text-sm leading-relaxed text-mist sm:text-base">
-                Leave your email and hear from us once, when the first product
-                is ready to put in your hands.
+                Leave your email for launch news when the first product is ready
+                to put in your hands, and the occasional update after that.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">

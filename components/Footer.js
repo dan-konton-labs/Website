@@ -31,6 +31,12 @@ export default function Footer() {
           >
             About
           </Link>
+          <Link
+            href="/privacy"
+            className="transition-colors hover:text-gold-bright"
+          >
+            Privacy
+          </Link>
         </div>
       </div>
     </footer>
