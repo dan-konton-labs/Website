@@ -59,7 +59,11 @@ async function addSubscriber(formData) {
     return { status: "error", message: "That email address doesn't look right." };
   }
 
-  const apiKey = process.env.BUTTONDOWN_API_KEY;
+  // Forgive common paste slips: surrounding spaces or newlines, and the
+  // "Token " prefix copied along with the key.
+  const apiKey = (process.env.BUTTONDOWN_API_KEY || "")
+    .trim()
+    .replace(/^Token\s+/i, "");
   if (!apiKey) {
     console.error("BUTTONDOWN_API_KEY is not set; cannot add subscribers.");
     return {
@@ -131,7 +135,13 @@ async function addSubscriber(formData) {
     };
   }
 
-  console.error(`Buttondown rejected a signup: HTTP ${res.status} ${code ?? ""}`);
+  if (res.status === 401) {
+    console.error(
+      "Buttondown rejected BUTTONDOWN_API_KEY (HTTP 401). Copy a fresh key from Buttondown → Settings → API into Vercel and redeploy.",
+    );
+  } else {
+    console.error(`Buttondown rejected a signup: HTTP ${res.status} ${code ?? ""}`);
+  }
   return {
     status: "error",
     message: "Something went wrong on our side. Please try again in a minute.",
